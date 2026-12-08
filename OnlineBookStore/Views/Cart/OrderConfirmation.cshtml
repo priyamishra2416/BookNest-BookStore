@@ -1,0 +1,284 @@
+﻿@model OnlineBookStore.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="confirmation-page">
+
+    <div class="confirmation-container">
+
+        <!-- ================= SUCCESS HEADER ================= -->
+
+        <div class="confirmation-success">
+
+            <div class="success-check">
+                <i class="bi bi-check-lg"></i>
+            </div>
+
+            <span class="confirmation-label">
+                ORDER CONFIRMED
+            </span>
+
+            <h1>
+                Order Placed Successfully!
+            </h1>
+
+            <p>
+                Thank you for shopping with BookNest.
+                Your order has been confirmed.
+            </p>
+
+        </div>
+
+
+        <!-- ================= ORDER INFO ================= -->
+
+        <div class="confirmation-grid">
+
+            <!-- CUSTOMER DETAILS -->
+
+            <div class="confirmation-card">
+
+                <div class="confirmation-card-title">
+
+                    <div class="confirmation-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+
+                    <div>
+                        <h2>Customer Details</h2>
+                        <span>Delivery information</span>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-list">
+
+                    <div class="detail-item">
+
+                        <span>Full Name</span>
+
+                        <strong>
+                            @Model.FullName
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Email</span>
+
+                        <strong>
+                            @Model.Email
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Phone</span>
+
+                        <strong>
+                            @Model.Phone
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Delivery Address</span>
+
+                        <strong>
+                            @Model.Address
+                        </strong>
+
+                    </div>
+
+
+                    <div class="address-line">
+
+                        @Model.City,
+                        @Model.State
+                        -
+                        @Model.Pincode
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER DETAILS -->
+
+            <div class="confirmation-card">
+
+                <div class="confirmation-card-title">
+
+                    <div class="confirmation-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <div>
+                        <h2>Order Details</h2>
+                        <span>Your purchase summary</span>
+                    </div>
+
+                </div>
+
+
+                <div class="order-meta">
+
+                    <div>
+                        <span>Order ID</span>
+                        <strong>#@Model.Id</strong>
+                    </div>
+
+                    <div>
+                        <span>Order Date</span>
+
+                        <strong>
+                            @Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Status</span>
+
+                        <strong class="confirmation-status">
+                            <i class="bi bi-check-circle-fill"></i>
+                            @Model.Status
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ITEMS ================= -->
+
+        <div class="confirmation-items-card">
+
+            <div class="confirmation-items-header">
+
+                <div>
+                    <span class="confirmation-label">
+                        YOUR BOOKS
+                    </span>
+
+                    <h2>Order Summary</h2>
+                </div>
+
+                <span class="summary-total">
+                    ₹@Model.TotalAmount.ToString("N2")
+                </span>
+
+            </div>
+
+
+            @if (Model.OrderItems != null && Model.OrderItems.Any())
+            {
+                <div class="confirmation-items">
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <div class="confirmation-item">
+
+                            <div class="item-book-icon">
+                                <i class="bi bi-book"></i>
+                            </div>
+
+
+                            <div class="item-book-info">
+
+                                <strong>
+                                    @item.BookTitle
+                                </strong>
+
+                                <span>
+                                    ₹@item.Price.ToString("N2")
+                                    ×
+                                    @item.Quantity
+                                </span>
+
+                            </div>
+
+
+                            <strong class="item-total">
+                                ₹@item.Total.ToString("N2")
+                            </strong>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+
+            <!-- TOTAL -->
+
+            <div class="confirmation-total">
+
+                <span>Total Amount</span>
+
+                <strong>
+                    ₹@Model.TotalAmount.ToString("N2")
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ACTIONS ================= -->
+
+        <div class="confirmation-actions">
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="confirmation-primary-btn">
+
+                <i class="bi bi-bag"></i>
+
+                Continue Shopping
+
+            </a>
+
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="confirmation-secondary-btn">
+
+                <i class="bi bi-house"></i>
+
+                Home
+
+            </a>
+
+        </div>
+
+
+        <!-- ================= FOOT NOTE ================= -->
+
+        <div class="confirmation-note">
+
+            <i class="bi bi-info-circle"></i>
+
+            <span>
+                Thank you for choosing BookNest.
+                We hope you enjoy your new books!
+            </span>
+
+        </div>
+
+    </div>
+
+</div>

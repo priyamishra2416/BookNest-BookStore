@@ -1,0 +1,590 @@
+﻿@model OnlineBookStore.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+
+    var totalItems = Model.OrderItems?.Sum(x => x.Quantity) ?? 0;
+}
+
+<style>
+    .order-details-page {
+        background: #f7faff;
+        min-height: 75vh;
+        padding: 50px 0 80px;
+    }
+
+    .details-container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 25px;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #1769e8;
+        text-decoration: none;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+        .back-link:hover {
+            color: #102f63;
+        }
+
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 30px;
+    }
+
+    .admin-badge {
+        display: inline-flex;
+        padding: 8px 14px;
+        border-radius: 25px;
+        background: white;
+        border: 1px solid #e1eaf7;
+        color: #1769e8;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        margin-bottom: 12px;
+    }
+
+    .details-title {
+        margin: 0;
+        color: #102f63;
+        font-size: 38px;
+        font-weight: 800;
+    }
+
+    .details-subtitle {
+        color: #718096;
+        margin-top: 7px;
+    }
+
+    .order-id-badge {
+        background: #1769e8;
+        color: white;
+        padding: 10px 17px;
+        border-radius: 12px;
+        font-weight: 800;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .details-card {
+        background: white;
+        border: 1px solid #e5edf8;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(20,55,100,.06);
+        overflow: hidden;
+    }
+
+    .full-card {
+        grid-column: 1 / -1;
+    }
+
+    .card-heading {
+        padding: 20px 24px;
+        border-bottom: 1px solid #edf1f7;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #102f63;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+        .card-heading i {
+            color: #1769e8;
+        }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    .info-row {
+        margin-bottom: 17px;
+    }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+    .info-label {
+        display: block;
+        color: #8a96a8;
+        font-size: 12px;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .info-value {
+        color: #183b70;
+        font-size: 15px;
+        font-weight: 650;
+    }
+
+    .books-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .books-table th {
+            background: #f8faff;
+            padding: 15px;
+            color: #718096;
+            font-size: 11px;
+            text-transform: uppercase;
+            text-align: left;
+            letter-spacing: .7px;
+        }
+
+        .books-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #edf1f7;
+            color: #243b64;
+        }
+
+    .book-title {
+        font-weight: 750;
+        color: #173b72;
+    }
+
+    .book-price,
+    .book-total {
+        font-weight: 750;
+    }
+
+    .order-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .summary-box {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 17px;
+    }
+
+    .summary-label {
+        display: block;
+        color: #8a96a8;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .summary-value {
+        color: #102f63;
+        font-weight: 800;
+        font-size: 17px;
+    }
+
+    .grand-total {
+        background: linear-gradient(135deg, #102f63, #1769e8);
+        color: white;
+        border-radius: 14px;
+        padding: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+        .grand-total span {
+            font-size: 15px;
+        }
+
+        .grand-total strong {
+            font-size: 25px;
+        }
+
+    .status-form {
+        border-top: 1px solid #edf1f7;
+        padding-top: 23px;
+    }
+
+        .status-form label {
+            display: block;
+            color: #183b70;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .status-form select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d9e4f3;
+            border-radius: 10px;
+            background: white;
+            color: #183b70;
+            margin-bottom: 14px;
+        }
+
+    .update-btn {
+        width: 100%;
+        border: none;
+        background: #1769e8;
+        color: white;
+        padding: 14px;
+        border-radius: 11px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .update-btn:hover {
+            background: #0f56c7;
+            transform: translateY(-1px);
+        }
+
+    .contact-box {
+        background: #f8faff;
+        border-radius: 12px;
+        padding: 18px;
+    }
+
+    @@media (max-width: 800px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .full-card {
+            grid-column: auto;
+        }
+
+        .order-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .details-header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .details-title {
+            font-size: 30px;
+        }
+    }
+</style>
+
+
+<section class="order-details-page">
+
+    <div class="details-container">
+
+        <!-- BACK -->
+        <a asp-controller="Admin"
+           asp-action="Orders"
+           class="back-link">
+
+            <i class="bi bi-arrow-left"></i>
+            Back to Orders
+
+        </a>
+
+
+        <!-- HEADER -->
+        <div class="details-header">
+
+            <div>
+
+                <div class="admin-badge">
+                    BOOKNEST ADMIN
+                </div>
+
+                <h1 class="details-title">
+                    📦 Order #@Model.Id
+                </h1>
+
+                <p class="details-subtitle">
+                    Complete order information and status management.
+                </p>
+
+            </div>
+
+            <div class="order-id-badge">
+                @Model.Status
+            </div>
+
+        </div>
+
+
+        <div class="details-grid">
+
+
+            <!-- CUSTOMER -->
+            <div class="details-card">
+
+                <div class="card-heading">
+                    <i class="bi bi-person-circle"></i>
+                    Customer Information
+                </div>
+
+                <div class="card-body">
+
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">@Model.FullName</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">@Model.Email</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">@Model.Phone</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Order Date</span>
+                        <span class="info-value">
+                            @Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELIVERY -->
+            <div class="details-card">
+
+                <div class="card-heading">
+                    <i class="bi bi-geo-alt"></i>
+                    Delivery Information
+                </div>
+
+                <div class="card-body">
+
+                    <div class="info-row">
+                        <span class="info-label">Address</span>
+                        <span class="info-value">@Model.Address</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">City</span>
+                        <span class="info-value">@Model.City</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">State</span>
+                        <span class="info-value">@Model.State</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Pincode</span>
+                        <span class="info-value">@Model.Pincode</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKS -->
+            <div class="details-card full-card">
+
+                <div class="card-heading">
+                    <i class="bi bi-book"></i>
+                    Ordered Books
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="books-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in Model.OrderItems ?? Enumerable.Empty<OnlineBookStore.Models.OrderItem>())
+                                {
+                                    <tr>
+
+                                        <td>
+                                            <span class="book-title">
+                                                @item.BookTitle
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            ₹@item.Price.ToString("N2")
+                                        </td>
+
+                                        <td>
+                                            @item.Quantity
+                                        </td>
+
+                                        <td>
+                                            <span class="book-total">
+                                                ₹@item.Total.ToString("N2")
+                                            </span>
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            <div class="details-card">
+
+                <div class="card-heading">
+                    <i class="bi bi-receipt"></i>
+                    Order Summary
+                </div>
+
+                <div class="card-body">
+
+                    <div class="order-summary">
+
+                        <div class="summary-box">
+                            <span class="summary-label">Order ID</span>
+                            <span class="summary-value">#@Model.Id</span>
+                        </div>
+
+                        <div class="summary-box">
+                            <span class="summary-label">Total Items</span>
+                            <span class="summary-value">@totalItems</span>
+                        </div>
+
+                        <div class="summary-box">
+                            <span class="summary-label">Status</span>
+                            <span class="summary-value">@Model.Status</span>
+                        </div>
+
+                    </div>
+
+                    <div class="grand-total">
+                        <span>Total Amount</span>
+                        <strong>₹@Model.TotalAmount.ToString("N2")</strong>
+                    </div>
+
+
+                    <!-- STATUS UPDATE -->
+                    <form asp-controller="Admin"
+                          asp-action="UpdateOrderStatus"
+                          method="post"
+                          class="status-form">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <label for="status">
+                            Update Order Status
+                        </label>
+
+                        <select id="status" name="status">
+
+                            <option value="Confirmed"
+                                    selected="@(Model.Status == "Confirmed")">
+                                Confirmed
+                            </option>
+
+                            <option value="Processing"
+                                    selected="@(Model.Status == "Processing")">
+                                Processing
+                            </option>
+
+                            <option value="Shipped"
+                                    selected="@(Model.Status == "Shipped")">
+                                Shipped
+                            </option>
+
+                            <option value="Delivered"
+                                    selected="@(Model.Status == "Delivered")">
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled"
+                                    selected="@(Model.Status == "Cancelled")">
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                        <button type="submit"
+                                class="update-btn">
+
+                            <i class="bi bi-check2-circle"></i>
+                            Update Status
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="details-card">
+
+                <div class="card-heading">
+                    <i class="bi bi-headset"></i>
+                    Customer Contact
+                </div>
+
+                <div class="card-body">
+
+                    <div class="contact-box">
+
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-value">
+                                @Model.Email
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">Phone</span>
+                            <span class="info-value">
+                                @Model.Phone
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

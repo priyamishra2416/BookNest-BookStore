@@ -1,0 +1,257 @@
+﻿@model IEnumerable<OnlineBookStore.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Checkout";
+
+    var books = new List<OnlineBookStore.Models.Book>
+    {
+        new OnlineBookStore.Models.Book
+        {
+            Id = 1,
+            Title = "Atomic Habits",
+            Author = "James Clear",
+            Category = "Self Help",
+            Price = 499,
+            Stock = 20,
+            Description = "A book about building good habits."
+        },
+
+        new OnlineBookStore.Models.Book
+        {
+            Id = 2,
+            Title = "The Alchemist",
+            Author = "Paulo Coelho",
+            Category = "Fiction",
+            Price = 299,
+            Stock = 15,
+            Description = "A story about dreams and destiny."
+        },
+
+        new OnlineBookStore.Models.Book
+        {
+            Id = 3,
+            Title = "Clean Code",
+            Author = "Robert C. Martin",
+            Category = "Technology",
+            Price = 599,
+            Stock = 10,
+            Description = "A guide to writing clean software."
+        }
+    };
+
+    decimal grandTotal = 0;
+
+    foreach (var item in Model)
+    {
+        var book = books.FirstOrDefault(b => b.Id == item.BookId);
+
+        if (book != null)
+        {
+            grandTotal += book.Price * item.Quantity;
+        }
+    }
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">
+            Checkout 💳
+        </h1>
+
+        <p class="text-muted">
+            Complete your details to place your order.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- CUSTOMER DETAILS -->
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        Customer Details
+                    </h4>
+
+                    <form asp-controller="Cart"
+                          asp-action="PlaceOrder"
+                          method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   name="FullName"
+                                   class="form-control"
+                                   placeholder="Enter your full name"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   name="Email"
+                                   class="form-control"
+                                   placeholder="Enter your email"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   name="Phone"
+                                   class="form-control"
+                                   placeholder="Enter your phone number"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Address
+                            </label>
+
+                            <textarea name="Address"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Enter your complete address"
+                                      required></textarea>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    City
+                                </label>
+
+                                <input type="text"
+                                       name="City"
+                                       class="form-control"
+                                       placeholder="City"
+                                       required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    State
+                                </label>
+
+                                <input type="text"
+                                       name="State"
+                                       class="form-control"
+                                       placeholder="State"
+                                       required />
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Pincode
+                            </label>
+
+                            <input type="text"
+                                   name="Pincode"
+                                   class="form-control"
+                                   placeholder="Enter pincode"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            🛍️ Place Order
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        Order Summary
+                    </h4>
+
+                    @foreach (var item in Model)
+                    {
+                        var book = books.FirstOrDefault(
+                            b => b.Id == item.BookId
+                        );
+
+                        if (book != null)
+                        {
+                            var itemTotal =
+                                book.Price * item.Quantity;
+
+                            <div class="d-flex justify-content-between border-bottom py-3">
+
+                                <div>
+                                    <strong>
+                                        @book.Title
+                                    </strong>
+
+                                    <br />
+
+                                    <small class="text-muted">
+                                        Qty: @item.Quantity
+                                    </small>
+                                </div>
+
+                                <strong>
+                                    ₹@itemTotal
+                                </strong>
+
+                            </div>
+                        }
+                    }
+
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <h5 class="fw-bold">
+                            Grand Total
+                        </h5>
+
+                        <h4 class="text-success fw-bold">
+                            ₹@grandTotal
+                        </h4>
+
+                    </div>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="btn btn-dark w-100 mt-3">
+                        ← Back to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

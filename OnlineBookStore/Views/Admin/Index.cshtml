@@ -1,0 +1,263 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    int totalBooks = Convert.ToInt32(ViewBag.TotalBooks ?? 0);
+    int totalStock = Convert.ToInt32(ViewBag.TotalStock ?? 0);
+    int totalOrders = Convert.ToInt32(ViewBag.TotalOrders ?? 0);
+    int pendingOrders = Convert.ToInt32(ViewBag.PendingOrders ?? 0);
+    int confirmedOrders = Convert.ToInt32(ViewBag.ConfirmedOrders ?? 0);
+    decimal totalRevenue = Convert.ToDecimal(ViewBag.TotalRevenue ?? 0m);
+    decimal inventoryValue = Convert.ToDecimal(ViewBag.InventoryValue ?? 0m);
+
+    IEnumerable<dynamic> recentOrders = ViewBag.RecentOrders as IEnumerable<dynamic>;
+}
+
+<section class="admin-dashboard">
+
+    <div class="admin-page-container">
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="admin-header">
+
+            <div class="admin-header-text">
+
+                <span class="admin-eyebrow">
+                    <i class="fa-solid fa-user-shield"></i>
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    <i class="bi bi-speedometer2"></i>
+                    Admin Dashboard
+                </h1>
+
+                <p>Manage your BookNest online bookstore.</p>
+
+            </div>
+
+            <div class="admin-header-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="admin-btn admin-btn-outline">
+
+                    <i class="bi bi-house"></i>
+                    Store
+
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="AddBook"
+                   class="admin-btn admin-btn-primary">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Add Book
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <div class="admin-stat-grid">
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-label">Total Books</span>
+                    <div class="admin-icon-box"><i class="bi bi-book"></i></div>
+                </div>
+                <div class="admin-stat-value">@totalBooks</div>
+                <a asp-controller="Admin" asp-action="Books" class="admin-stat-link">
+                    Manage Books <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-label">Total Stock</span>
+                    <div class="admin-icon-box"><i class="bi bi-box-seam"></i></div>
+                </div>
+                <div class="admin-stat-value">@totalStock</div>
+                <p class="admin-stat-note">Books available in inventory</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-label">Total Orders</span>
+                    <div class="admin-icon-box"><i class="bi bi-cart3"></i></div>
+                </div>
+                <div class="admin-stat-value">@totalOrders</div>
+                <a asp-controller="Admin" asp-action="Orders" class="admin-stat-link">
+                    Manage Orders <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span class="admin-stat-label">Total Sales</span>
+                    <div class="admin-icon-box"><i class="bi bi-currency-rupee"></i></div>
+                </div>
+                <div class="admin-stat-value">₹@totalRevenue.ToString("0.00")</div>
+                <p class="admin-stat-note">Confirmed, shipped and delivered orders</p>
+            </div>
+
+        </div>
+
+
+        <!-- ================= SECONDARY INFO ================= -->
+
+        <div class="admin-info-grid">
+
+            <div class="admin-info-card">
+                <div class="admin-icon-box admin-icon-sm"><i class="bi bi-graph-up-arrow"></i></div>
+                <div>
+                    <span class="admin-info-label">Inventory Value</span>
+                    <strong class="admin-info-value">₹@inventoryValue.ToString("0.00")</strong>
+                </div>
+            </div>
+
+            <div class="admin-info-card">
+                <div class="admin-icon-box admin-icon-sm"><i class="bi bi-shop"></i></div>
+                <div>
+                    <span class="admin-info-label">Store Status</span>
+                    <strong class="admin-status-active">
+                        <span class="admin-status-dot"></span>
+                        Active
+                    </strong>
+                </div>
+            </div>
+
+            <div class="admin-info-card">
+                <div class="admin-icon-box admin-icon-sm"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                    <span class="admin-info-label">Pending Orders</span>
+                    <strong class="admin-info-value">@pendingOrders</strong>
+                </div>
+            </div>
+
+            <div class="admin-info-card">
+                <div class="admin-icon-box admin-icon-sm"><i class="bi bi-check2-circle"></i></div>
+                <div>
+                    <span class="admin-info-label">Confirmed Orders</span>
+                    <strong class="admin-info-value">@confirmedOrders</strong>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ================= STORE MANAGEMENT ================= -->
+
+        <div class="admin-management">
+
+            <div class="admin-section-head">
+                <h2>Store Management</h2>
+                <p>Manage books, orders and inventory from here.</p>
+            </div>
+
+            <div class="admin-management-grid">
+
+                <a asp-controller="Admin" asp-action="Books" class="admin-management-card">
+                    <div class="admin-icon-box"><i class="bi bi-journal-bookmark"></i></div>
+                    <h3>Manage Books</h3>
+                    <p>Add, edit and delete books in your store.</p>
+                    <span class="admin-card-link">Open <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+                <a asp-controller="Admin" asp-action="Orders" class="admin-management-card">
+                    <div class="admin-icon-box"><i class="bi bi-receipt"></i></div>
+                    <h3>Manage Orders</h3>
+                    <p>View orders and update their status.</p>
+                    <span class="admin-card-link">Open <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+                <a asp-controller="Admin" asp-action="Categories" class="admin-management-card">
+                    <div class="admin-icon-box"><i class="bi bi-grid"></i></div>
+                    <h3>Categories</h3>
+                    <p>Add, edit and delete categories.</p>
+                    <span class="admin-card-link">Open <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+                <a asp-controller="Admin" asp-action="Books" class="admin-management-card">
+                    <div class="admin-icon-box"><i class="bi bi-boxes"></i></div>
+                    <h3>Inventory</h3>
+                    <p>Check and update book stock levels.</p>
+                    <span class="admin-card-link">Open <i class="bi bi-arrow-right"></i></span>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= RECENT ORDERS ================= -->
+
+        <div class="admin-panel">
+
+            <div class="admin-panel-head">
+                <div>
+                    <h2>Recent Orders</h2>
+                    <p>Your 5 latest orders.</p>
+                </div>
+
+                <a asp-controller="Admin" asp-action="Orders" class="admin-btn admin-btn-outline admin-btn-sm">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            @if (recentOrders != null && recentOrders.Any())
+            {
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th class="admin-right">Total</th>
+                                <th class="admin-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var o in recentOrders)
+                            {
+                                <tr>
+                                    <td><strong>#@((int)o.Id)</strong></td>
+                                    <td>@(((DateTime)o.OrderDate).ToString("dd MMM yyyy"))</td>
+                                    <td>
+                                        <span class="admin-badge admin-badge-@(((string)o.Status).ToLower())">
+                                            @((string)o.Status)
+                                        </span>
+                                    </td>
+                                    <td class="admin-right">₹@(((decimal)o.TotalAmount).ToString("0.00"))</td>
+                                    <td class="admin-right">
+                                        <a asp-controller="Admin"
+                                           asp-action="OrderDetails"
+                                           asp-route-id="@((int)o.Id)"
+                                           class="admin-table-link">
+                                            View <i class="bi bi-arrow-right"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="admin-empty">
+                    <i class="bi bi-inbox"></i>
+                    <p>No orders yet.</p>
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</section>

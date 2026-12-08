@@ -1,0 +1,220 @@
+﻿@model IEnumerable<OnlineBookStore.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+    var cart = Model?.ToList()
+               ?? new List<OnlineBookStore.Models.CartItem>();
+    var totalItems = cart.Sum(x => x.Quantity);
+    var totalAmount = cart.Sum(x => x.Price * x.Quantity);
+}
+
+<section class="cart-page">
+    <div class="cart-container">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                @TempData["Error"]
+            </div>
+        }
+
+        <div class="cart-header">
+            <div>
+                <span class="cart-label">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    YOUR CART
+                </span>
+
+                <h1>Shopping Cart</h1>
+                <p>Review your selected books before checkout.</p>
+            </div>
+
+            @if (cart.Any())
+            {
+                <form asp-controller="Cart"
+                      asp-action="Clear"
+                      method="post"
+                      onsubmit="return confirm('Are you sure you want to clear your cart?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="clear-cart-btn">
+                        <i class="fa-solid fa-trash"></i>
+                        Clear Cart
+                    </button>
+                </form>
+            }
+        </div>
+
+        @if (!cart.Any())
+        {
+            <div class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <h2>Your Cart is Empty</h2>
+                <p>You haven't added any books to your cart yet.</p>
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="primary-btn">
+                    <i class="fa-solid fa-book-open"></i>
+                    Browse Books
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+
+                <div class="cart-items">
+                    <div class="cart-items-header">
+                        <h2>Cart Items</h2>
+                        <span>
+                            @totalItems @(totalItems == 1 ? "Item" : "Items")
+                        </span>
+                    </div>
+
+                    @foreach (var item in cart)
+                    {
+                        <div class="cart-item-card">
+
+                            <div class="cart-book-image">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+
+                            <div class="cart-book-details">
+                                <h3>@item.Title</h3>
+
+                                <p class="cart-author">
+                                    Author: @item.Author
+                                </p>
+
+                                <span class="cart-category">
+                                    @item.Category
+                                </span>
+
+                                <div class="cart-price">
+                                    ₹@item.Price.ToString("N2")
+                                </div>
+                            </div>
+
+                            <div class="cart-quantity">
+                                <span>Quantity</span>
+
+                                <div class="quantity-controls">
+                                    <form asp-controller="Cart"
+                                          asp-action="Decrease"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden"
+                                               name="bookId"
+                                               value="@item.BookId" />
+
+                                        <button type="submit"
+                                                aria-label="Decrease quantity">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                    </form>
+
+                                    <strong>@item.Quantity</strong>
+
+                                    <form asp-controller="Cart"
+                                          asp-action="Increase"
+                                          method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden"
+                                               name="bookId"
+                                               value="@item.BookId" />
+
+                                        <button type="submit"
+                                                aria-label="Increase quantity">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="cart-item-total">
+                                <span>Total</span>
+                                <strong>
+                                    ₹@((item.Price * item.Quantity).ToString("N2"))
+                                </strong>
+                            </div>
+
+                            <div class="cart-remove">
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden"
+                                           name="bookId"
+                                           value="@item.BookId" />
+
+                                    <button type="submit"
+                                            title="Remove item"
+                                            aria-label="Remove @item.Title"
+                                            onclick="return confirm('Remove this book from your cart?');">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+                <aside class="order-summary">
+                    <div class="summary-header">
+                        <i class="fa-solid fa-receipt"></i>
+                        <h2>Order Summary</h2>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <strong>@totalItems</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong>₹@totalAmount.ToString("N2")</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <strong class="free-text">FREE</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong>₹@totalAmount.ToString("N2")</strong>
+                    </div>
+
+                    <a asp-controller="Cart"
+                       asp-action="Checkout"
+                       class="checkout-btn">
+                        Proceed to Checkout
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="continue-shopping">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Continue Shopping
+                    </a>
+                </aside>
+
+            </div>
+        }
+
+    </div>
+</section>

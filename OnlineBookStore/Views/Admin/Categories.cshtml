@@ -1,0 +1,45 @@
+﻿@model List<OnlineBookStore.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="admin-form-page">
+    <div class="admin-form-container">
+        <a asp-action="Index" class="back-link">← Dashboard</a>
+        <h1>Manage Categories</h1>
+        @if (TempData["Success"] != null)
+        {
+            <p style="color:#15803d">@TempData["Success"]</p>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <p style="color:#dc2626">@TempData["Error"]</p>
+        }
+
+        <form asp-action="AddCategory" method="post" class="book-form">
+            <div class="form-group">
+                <label for="name">Category Name</label>
+                <input id="name" name="name" class="form-control" maxlength="100" required />
+            </div>
+            <div class="form-group">
+                <label for="description">Description (optional)</label>
+                <input id="description" name="description" class="form-control" />
+            </div>
+            <button type="submit" class="btn-primary">+ Add Category</button>
+        </form>
+
+        <div class="book-form" style="margin-top:20px">
+            @foreach (var c in Model)
+            {
+                <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0">
+                    <strong style="flex:1">@c.Name</strong>
+                    <a asp-action="EditCategory" asp-route-id="@c.Id" class="btn-cancel">Edit</a>
+                    <form asp-action="DeleteCategory" asp-route-id="@c.Id" method="post"
+                          onsubmit="return confirm('Delete this category?')">
+                        <button type="submit" class="btn-cancel" style="color:#dc2626;background:#fff;cursor:pointer">Delete</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>

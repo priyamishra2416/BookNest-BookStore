@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+**/Properties/launchSettings.json
+*.user
+*.suo
+*.log
+
+/OnlineBookStore/appsettings.json

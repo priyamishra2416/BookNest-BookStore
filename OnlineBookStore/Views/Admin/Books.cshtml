@@ -1,0 +1,345 @@
+﻿@model IEnumerable<OnlineBookStore.Models.Book>
+
+@{
+    ViewData["Title"] = "Manage Books";
+}
+
+<div class="admin-books-page">
+
+    <div class="admin-books-container">
+
+        <!-- ================= HEADER ================= -->
+        <div class="admin-books-header">
+
+            <div class="admin-books-title">
+                <span class="admin-books-label">
+                    ADMIN PANEL
+                </span>
+
+                <h1>
+                    📚 Manage Books
+                </h1>
+
+                <p>
+                    Add, edit and manage your bookstore books.
+                </p>
+            </div>
+
+            <a asp-controller="Admin"
+               asp-action="AddBook"
+               class="admin-add-book-btn">
+                <span>＋</span>
+                Add New Book
+            </a>
+
+        </div>
+
+
+        <!-- ================= SUCCESS MESSAGE ================= -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="admin-alert admin-alert-success">
+                <span>✓</span>
+                <div>
+                    @TempData["Success"]
+                </div>
+            </div>
+        }
+
+
+        <!-- ================= ERROR MESSAGE ================= -->
+        @if (TempData["Error"] != null)
+        {
+            <div class="admin-alert admin-alert-error">
+                <span>⚠</span>
+                <div>
+                    @TempData["Error"]
+                </div>
+            </div>
+        }
+
+
+        <!-- ================= BOOK COUNT ================= -->
+
+        <div class="admin-books-summary">
+
+            <div class="admin-books-summary-icon">
+                📚
+            </div>
+
+            <div>
+                <strong>
+                    @(Model?.Count() ?? 0)
+                </strong>
+
+                <span>
+                    Total Books
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- ================= TABLE ================= -->
+
+        <div class="admin-books-card">
+
+            <div class="admin-books-card-header">
+
+                <div>
+                    <h2>Book Collection</h2>
+
+                    <p>
+                        Manage your available books, prices and stock.
+                    </p>
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="AddBook"
+                   class="admin-small-add-btn">
+                    + Add Book
+                </a>
+
+            </div>
+
+
+            <div class="admin-books-table-wrapper">
+
+                <table class="admin-books-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th class="image-column">
+                                Image
+                            </th>
+
+                            <th>
+                                Book
+                            </th>
+
+                            <th>
+                                Author
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Price
+                            </th>
+
+                            <th>
+                                Stock
+                            </th>
+
+                            <th class="actions-column">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+
+                            foreach (var book in Model)
+                            {
+
+                                <tr>
+
+                                    <!-- ================= IMAGE ================= -->
+
+                                    <td class="image-column">
+
+                                        <div class="admin-book-image">
+
+                                            @if (!string.IsNullOrWhiteSpace(book.Image))
+                                            {
+                                                <img src="@book.Image"
+                                                     alt="@book.Title"
+                                                     loading="lazy" />
+                                            }
+                                            else
+                                            {
+                                                <div class="admin-no-image">
+                                                    📖
+                                                </div>
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- ================= BOOK ================= -->
+
+                                    <td>
+
+                                        <div class="admin-book-details">
+
+                                            <h3>
+                                                @book.Title
+                                            </h3>
+
+                                            @if (!string.IsNullOrWhiteSpace(book.Description))
+                                            {
+                                                <p>
+                                                    @book.Description
+                                                </p>
+                                            }
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- ================= AUTHOR ================= -->
+
+                                    <td>
+
+                                        <div class="admin-author">
+                                            @book.Author
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- ================= CATEGORY ================= -->
+
+                                    <td>
+
+                                        <span class="admin-category-badge">
+                                            @book.Category
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- ================= PRICE ================= -->
+
+                                    <td>
+
+                                        <strong class="admin-book-price">
+                                            ₹@book.Price.ToString("0.00")
+                                        </strong>
+
+                                    </td>
+
+
+                                    <!-- ================= STOCK ================= -->
+
+                                    <td>
+
+                                        @if (book.Stock == 0)
+                                        {
+                                            <span class="stock-badge stock-out">
+                                                Out of Stock
+                                            </span>
+                                        }
+                                        else if (book.Stock <= 5)
+                                        {
+                                            <span class="stock-badge stock-low">
+                                                @book.Stock left
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="stock-badge stock-good">
+                                                @book.Stock
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ================= ACTIONS ================= -->
+
+                                    <td class="actions-column">
+
+                                        <div class="admin-book-actions">
+
+                                            <a asp-controller="Admin"
+                                               asp-action="EditBook"
+                                               asp-route-id="@book.Id"
+                                               class="admin-edit-btn">
+
+                                                ✏
+                                                <span>Edit</span>
+
+                                            </a>
+
+
+                                            <a asp-controller="Admin"
+                                               asp-action="DeleteBook"
+                                               asp-route-id="@book.Id"
+                                               class="admin-delete-btn">
+
+                                                🗑
+                                                <span>Delete</span>
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        }
+                        else
+                        {
+
+                            <!-- ================= EMPTY ================= -->
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="admin-books-empty">
+
+                                        <div class="admin-empty-icon">
+                                            📚
+                                        </div>
+
+                                        <h3>
+                                            No Books Found
+                                        </h3>
+
+                                        <p>
+                                            Your bookstore does not have any books yet.
+                                        </p>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="AddBook"
+                                           class="admin-add-book-btn">
+                                            + Add Your First Book
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

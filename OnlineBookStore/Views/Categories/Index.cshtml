@@ -1,0 +1,640 @@
+﻿@model IEnumerable<OnlineBookStore.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<section class="categories-page">
+
+    <div class="categories-container">
+
+        <!-- ================= HEADER ================= -->
+        <div class="categories-header">
+
+            <span class="section-label">
+                <i class="fa-solid fa-layer-group"></i>
+                EXPLORE BOOKNEST
+            </span>
+
+            <h1>
+                Browse by <span>Category</span>
+            </h1>
+
+            <p>
+                Find your next favorite book by exploring our categories.
+            </p>
+
+        </div>
+
+
+        <!-- ================= CATEGORY LIST ================= -->
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="category-grid">
+
+                @foreach (var category in Model)
+                {
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       asp-route-category="@category.Name"
+                       class="category-card">
+
+                        <!-- ICON -->
+                        <div class="category-icon">
+
+                            @if (category.Name?.ToLower() == "fiction")
+                            {
+                                <i class="fa-solid fa-book-open"></i>
+                            }
+                            else if (category.Name?.ToLower() == "education")
+                            {
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            }
+                            else if (category.Name?.ToLower() == "technology")
+                            {
+                                <i class="fa-solid fa-code"></i>
+                            }
+                            else if (category.Name?.ToLower() == "business")
+                            {
+                                <i class="fa-solid fa-briefcase"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-layer-group"></i>
+                            }
+
+                        </div>
+
+
+                        <!-- CONTENT -->
+                        <div class="category-content">
+
+                            <h3>
+                                @category.Name
+                            </h3>
+
+                            @if (!string.IsNullOrWhiteSpace(category.Description))
+                            {
+                                <p>
+                                    @category.Description
+                                </p>
+                            }
+                            else
+                            {
+                                <p>
+                                    Explore books from this category.
+                                </p>
+                            }
+
+                        </div>
+
+
+                        <!-- ARROW -->
+                        <div class="category-arrow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <!-- ================= EMPTY STATE ================= -->
+
+            <div class="empty-category">
+
+                <div class="empty-category-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <h2>
+                    No Categories Found
+                </h2>
+
+                <p>
+                    There are currently no categories available.
+                </p>
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="primary-btn">
+
+                    <i class="fa-solid fa-book"></i>
+                    Browse Books
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CATEGORY PAGE CSS                                         -->
+<!-- ========================================================= -->
+
+<style>
+
+    /* ================= PAGE ================= */
+
+    .categories-page {
+        min-height: 700px;
+        padding: 80px 20px;
+        background:
+            radial-gradient(
+                circle at top right,
+                rgba(37, 125, 235, 0.10),
+                transparent 35%
+            ),
+            #f7faff;
+    }
+
+
+    /* ================= CONTAINER ================= */
+
+    .categories-container {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+
+    /* ================= HEADER ================= */
+
+    .categories-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        padding: 8px 14px;
+
+        border-radius: 30px;
+
+        background: #eef6ff;
+        color: #1677e8;
+
+        font-size: 11px;
+        font-weight: 700;
+
+        letter-spacing: 1.4px;
+    }
+
+
+    .categories-header h1 {
+        margin: 18px 0 10px;
+
+        font-family: "Poppins", sans-serif;
+
+        font-size: 44px;
+        line-height: 1.2;
+
+        font-weight: 700;
+
+        color: #14213d;
+    }
+
+
+    .categories-header h1 span {
+        color: #1677e8;
+    }
+
+
+    .categories-header p {
+        margin: 0;
+
+        color: #718096;
+
+        font-size: 15px;
+
+        line-height: 1.7;
+    }
+
+
+    /* ================= GRID ================= */
+
+    .category-grid {
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 24px;
+    }
+
+
+    /* ================= CARD ================= */
+
+    .category-card {
+
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+
+        min-height: 125px;
+
+        padding: 26px;
+
+        background: rgba(255,255,255,0.96);
+
+        border: 1px solid #e1eaf5;
+
+        border-radius: 18px;
+
+        text-decoration: none;
+
+        overflow: hidden;
+
+        box-shadow:
+            0 10px 30px rgba(20,33,61,0.06);
+
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
+    }
+
+
+    /* BLUE SIDE LINE */
+
+    .category-card::before {
+
+        content: "";
+
+        position: absolute;
+
+        left: 0;
+        top: 0;
+
+        width: 4px;
+        height: 100%;
+
+        background: linear-gradient(
+            180deg,
+            #1677e8,
+            #4da3ff
+        );
+
+        transform: scaleY(0);
+
+        transform-origin: bottom;
+
+        transition: transform 0.3s ease;
+    }
+
+
+    .category-card:hover {
+
+        transform: translateY(-7px);
+
+        border-color: #b9d9ff;
+
+        box-shadow:
+            0 20px 45px rgba(22,119,232,0.14);
+    }
+
+
+    .category-card:hover::before {
+        transform: scaleY(1);
+    }
+
+
+    /* ================= ICON ================= */
+
+    .category-icon {
+
+        flex-shrink: 0;
+
+        width: 62px;
+        height: 62px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 17px;
+
+        background: linear-gradient(
+            135deg,
+            #edf6ff,
+            #dceeff
+        );
+
+        color: #1677e8;
+
+        font-size: 23px;
+
+        transition:
+            transform 0.3s ease,
+            background 0.3s ease;
+    }
+
+
+    .category-card:hover .category-icon {
+
+        transform:
+            scale(1.08)
+            rotate(-4deg);
+
+        background: linear-gradient(
+            135deg,
+            #1677e8,
+            #4b9cff
+        );
+
+        color: #ffffff;
+    }
+
+
+    /* ================= CONTENT ================= */
+
+    .category-content {
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+
+    .category-content h3 {
+
+        margin: 0 0 7px;
+
+        font-family: "Poppins", sans-serif;
+
+        font-size: 18px;
+
+        font-weight: 600;
+
+        color: #14213d;
+    }
+
+
+    .category-content p {
+
+        margin: 0;
+
+        color: #7b8798;
+
+        font-size: 12px;
+
+        line-height: 1.6;
+    }
+
+
+    /* ================= ARROW ================= */
+
+    .category-arrow {
+
+        flex-shrink: 0;
+
+        width: 35px;
+        height: 35px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background: #eef6ff;
+
+        color: #1677e8;
+
+        font-size: 13px;
+
+        transition:
+            transform 0.3s ease,
+            background 0.3s ease,
+            color 0.3s ease;
+    }
+
+
+    .category-card:hover .category-arrow {
+
+        transform: translateX(5px);
+
+        background: #1677e8;
+
+        color: #ffffff;
+    }
+
+
+    /* ================= EMPTY ================= */
+
+    .empty-category {
+
+        text-align: center;
+
+        padding: 80px 25px;
+
+        background: #ffffff;
+
+        border: 1px solid #e5edf7;
+
+        border-radius: 22px;
+
+        box-shadow:
+            0 12px 35px rgba(20,33,61,0.06);
+    }
+
+
+    .empty-category-icon {
+
+        width: 80px;
+        height: 80px;
+
+        margin: 0 auto 22px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        border-radius: 50%;
+
+        background: #eef6ff;
+
+        color: #1677e8;
+
+        font-size: 28px;
+    }
+
+
+    .empty-category h2 {
+
+        margin: 0 0 10px;
+
+        font-family: "Poppins", sans-serif;
+
+        font-size: 25px;
+
+        color: #14213d;
+    }
+
+
+    .empty-category p {
+
+        margin: 0 0 28px;
+
+        color: #718096;
+    }
+
+
+    /* ================= BUTTON ================= */
+
+    .primary-btn {
+
+        display: inline-flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 9px;
+
+        padding: 13px 23px;
+
+        border-radius: 10px;
+
+        background: linear-gradient(
+            135deg,
+            #1677e8,
+            #1264c9
+        );
+
+        color: #ffffff;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        box-shadow:
+            0 8px 20px rgba(22,119,232,0.20);
+
+        transition: 0.3s ease;
+    }
+
+
+    .primary-btn:hover {
+
+        transform: translateY(-3px);
+
+        background: #0d63c7;
+
+        color: #ffffff;
+
+        box-shadow:
+            0 12px 25px rgba(22,119,232,0.28);
+    }
+
+
+    /* ================= TABLET ================= */
+
+    @@media (max-width: 1000px) {
+
+        .category-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+
+    /* ================= MOBILE ================= */
+
+    @@media (max-width: 700px) {
+
+        .categories-page {
+            padding: 55px 15px;
+        }
+
+
+        .categories-header {
+            margin-bottom: 35px;
+        }
+
+
+        .categories-header h1 {
+            font-size: 34px;
+        }
+
+
+        .category-grid {
+            grid-template-columns: 1fr;
+        }
+
+
+        .category-card {
+            min-height: 110px;
+            padding: 21px;
+        }
+
+    }
+
+
+    /* ================= SMALL MOBILE ================= */
+
+    @@media (max-width: 450px) {
+
+        .categories-header h1 {
+            font-size: 29px;
+        }
+
+
+        .categories-header p {
+            font-size: 13px;
+        }
+
+
+        .category-card {
+            gap: 13px;
+            padding: 18px;
+        }
+
+
+        .category-icon {
+
+            width: 52px;
+            height: 52px;
+
+            font-size: 19px;
+
+            border-radius: 14px;
+        }
+
+
+        .category-content h3 {
+            font-size: 16px;
+        }
+
+
+        .category-content p {
+            font-size: 11px;
+        }
+
+
+        .category-arrow {
+            width: 31px;
+            height: 31px;
+        }
+
+    }
+
+</style>

@@ -1,0 +1,304 @@
+﻿@model OnlineBookStore.Models.Book
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="book-details-page">
+
+    <div class="details-container">
+
+        <a asp-action="Index" class="back-books">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Books
+        </a>
+
+
+        <div class="details-card">
+
+            <!-- IMAGE -->
+
+            <div class="details-image">
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <img src="@Model.Image"
+                         alt="@Model.Title" />
+                }
+                else
+                {
+                    <div class="details-placeholder">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div class="details-info">
+
+                <span class="details-category">
+                    @Model.Category
+                </span>
+
+                <h1>
+                    @Model.Title
+                </h1>
+
+                <p class="details-author">
+                    <i class="fa-solid fa-user-pen"></i>
+                    Written by <strong>@Model.Author</strong>
+                </p>
+
+                <div class="details-price">
+                    ₹@Model.Price.ToString("0.00")
+                </div>
+
+
+                <div class="stock-info">
+
+                    @if (Model.Stock > 0)
+                    {
+                        <span class="available">
+                            <i class="fa-solid fa-circle-check"></i>
+                            @Model.Stock copies available
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="unavailable">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            Out of Stock
+                        </span>
+                    }
+
+                </div>
+
+
+                <div class="description">
+
+                    <h3>About this book</h3>
+
+                    <p>
+                        @Model.Description
+                    </p>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="details-actions">
+
+                    @if (Model.Stock > 0)
+                    {
+                        <a asp-controller="Cart"
+                           asp-action="Add"
+                           asp-route-id="@Model.Id"
+                           class="cart-btn">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            Add to Cart
+
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="cart-btn disabled"
+                                disabled>
+
+                            Out of Stock
+
+                        </button>
+                    }
+
+                    <a asp-action="Index"
+                       class="continue-btn">
+
+                        Continue Shopping
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<style>
+
+.book-details-page {
+    padding: 70px 20px;
+    background: #f7faff;
+    min-height: 700px;
+}
+
+.details-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.back-books {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: #1677e8;
+    text-decoration: none;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.details-card {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 55px;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(20,33,61,.08);
+}
+
+.details-image {
+    height: 520px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #eef5ff;
+}
+
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1677e8;
+    font-size: 80px;
+}
+
+.details-category {
+    color: #1677e8;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.details-info h1 {
+    font-size: 42px;
+    color: #14213d;
+    margin: 12px 0;
+}
+
+.details-author {
+    color: #718096;
+}
+
+.details-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1677e8;
+    margin: 25px 0 15px;
+}
+
+.stock-info {
+    margin-bottom: 30px;
+}
+
+.available {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.unavailable {
+    color: #d93030;
+    font-weight: 600;
+}
+
+.description {
+    border-top: 1px solid #e6edf5;
+    padding-top: 25px;
+}
+
+.description h3 {
+    color: #14213d;
+}
+
+.description p {
+    color: #667085;
+    line-height: 1.8;
+}
+
+.details-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.cart-btn {
+    background: #1677e8;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    font-weight: 600;
+}
+
+.cart-btn:hover {
+    background: #0d63c7;
+    color: white;
+}
+
+.cart-btn.disabled {
+    background: #aab4c2;
+}
+
+.continue-btn {
+    padding: 14px 22px;
+    border: 1px solid #d6e1ef;
+    color: #14213d;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@@media (max-width: 800px) {
+
+    .details-card {
+        grid-template-columns: 1fr;
+    }
+
+    .details-image {
+        height: 400px;
+    }
+
+    .details-info h1 {
+        font-size: 32px;
+    }
+
+}
+
+@@media (max-width: 500px) {
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .details-actions {
+        flex-direction: column;
+    }
+
+}
+
+</style>

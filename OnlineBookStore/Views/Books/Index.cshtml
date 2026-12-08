@@ -1,0 +1,268 @@
+﻿@inject OnlineBookStore.Data.ApplicationDbContext Db
+@model IEnumerable<OnlineBookStore.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="books-page">
+
+    <section class="books-hero">
+        <div class="container">
+
+            <div class="books-heading">
+                <div>
+                    <span class="books-eyebrow">EXPLORE BOOKNEST</span>
+
+                    <h1>
+                        Discover Your
+                        <span>Next Great Read</span>
+                    </h1>
+
+                    <p>
+                        Explore our collection of books and find something
+                        perfect for you.
+                    </p>
+                </div>
+
+                @if (User.Identity?.IsAuthenticated == true
+                     && User.IsInRole("Admin"))
+                {
+                    <div class="books-add-button">
+                        <a asp-controller="Books"
+                           asp-action="Create"
+                           class="add-book-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Book
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <!-- SEARCH -->
+            <form asp-controller="Books"
+                  asp-action="Index"
+                  method="get"
+                  class="books-search-form">
+
+                @if (!string.IsNullOrWhiteSpace(
+                    ViewBag.Category?.ToString()))
+                {
+                    <input type="hidden"
+                           name="category"
+                           value="@ViewBag.Category" />
+                }
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           placeholder="Search books, authors or categories..."
+                           autocomplete="off" />
+
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+                </div>
+            </form>
+
+            <!-- CATEGORY FILTER -->
+            <div class="category-filter">
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   asp-route-search="@ViewBag.Search"
+                   class="category-btn @(string.IsNullOrWhiteSpace(ViewBag.Category?.ToString()) ? "active" : "")">
+                    All
+                </a>
+
+                @foreach (var c in Db.Categories.OrderBy(c => c.Name).ToList())
+                {
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       asp-route-category="@c.Name"
+                       asp-route-search="@ViewBag.Search"
+                       class="category-btn @(ViewBag.Category?.ToString() == c.Name ? "active" : "")">
+                        @c.Name
+                    </a>
+                }
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK LIST -->
+    <section class="books-section">
+        <div class="container">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Search?.ToString()))
+            {
+                <div class="search-result-message">
+                    <span>
+                        Search results for:
+                        <strong>"@ViewBag.Search"</strong>
+                    </span>
+
+                    <a asp-controller="Books"
+                       asp-action="Index">
+                        Clear Search
+                    </a>
+                </div>
+            }
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="no-books">
+                    <div class="no-books-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h2>No Books Found</h2>
+
+                    <p>
+                        We couldn't find any books matching your search.
+                    </p>
+
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="browse-all-btn">
+                        Browse All Books
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="books-grid">
+
+                    @foreach (var book in Model)
+                    {
+                        <article class="book-card">
+
+                            <div class="book-image-wrapper">
+
+                                @if (!string.IsNullOrWhiteSpace(book.Image))
+                                {
+                                    <img src="@book.Image"
+                                         alt="@book.Title"
+                                         class="book-image" />
+                                }
+                                else
+                                {
+                                    <div class="book-image-placeholder">
+                                        <i class="fa-solid fa-book"></i>
+                                    </div>
+                                }
+
+                                <span class="book-category">
+                                    @book.Category
+                                </span>
+                            </div>
+
+                            <div class="book-content">
+
+                                <h3 class="book-title">@book.Title</h3>
+
+                                <p class="book-author">
+                                    <i class="fa-solid fa-user"></i>
+                                    @book.Author
+                                </p>
+
+                                @if (!string.IsNullOrWhiteSpace(book.Description))
+                                {
+                                    <p class="book-description">
+                                        @(book.Description.Length > 100
+                                            ? book.Description.Substring(0, 100) + "..."
+                                            : book.Description)
+                                    </p>
+                                }
+
+                                <div class="book-bottom">
+                                    <div class="book-price">
+                                        ₹@book.Price.ToString("N2")
+                                    </div>
+
+                                    <div class="book-stock">
+                                        @if (book.Stock > 0)
+                                        {
+                                            <span class="in-stock">
+                                                @book.Stock in stock
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="out-stock">
+                                                Out of stock
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="book-actions">
+
+                                    <a asp-controller="Books"
+                                       asp-action="Details"
+                                       asp-route-id="@book.Id"
+                                       class="details-btn">
+                                        <i class="fa-solid fa-eye"></i>
+                                        Details
+                                    </a>
+
+                                    @if (book.Stock > 0)
+                                    {
+                                        <a asp-controller="Cart"
+                                           asp-action="AddToCart"
+                                           asp-route-id="@book.Id"
+                                           class="cart-btn">
+                                            <i class="fa-solid fa-cart-shopping"></i>
+                                            Add to Cart
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <button type="button"
+                                                class="cart-btn"
+                                                disabled>
+                                            Out of Stock
+                                        </button>
+                                    }
+                                </div>
+
+                                @if (User.Identity?.IsAuthenticated == true
+                                     && User.IsInRole("Admin"))
+                                {
+                                    <div class="book-admin-actions">
+                                        <a asp-controller="Books"
+                                           asp-action="Edit"
+                                           asp-route-id="@book.Id">
+                                            <i class="fa-solid fa-pen"></i>
+                                            Edit
+                                        </a>
+
+                                        <a asp-controller="Books"
+                                           asp-action="Delete"
+                                           asp-route-id="@book.Id">
+                                            <i class="fa-solid fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                }
+
+                            </div>
+                        </article>
+                    }
+
+                </div>
+            }
+        </div>
+    </section>
+</div>

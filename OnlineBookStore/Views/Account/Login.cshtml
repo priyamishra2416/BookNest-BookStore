@@ -1,0 +1,296 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- ==========================================
+             LEFT SIDE
+        =========================================== -->
+
+        <div class="login-intro">
+
+            <span class="login-badge">
+                <i class="fa-solid fa-book-open"></i>
+                WELCOME TO BOOKNEST
+            </span>
+
+            <h1>
+                Welcome
+                <span>Back!</span>
+            </h1>
+
+            <p class="login-description">
+                Login to your BookNest account and continue
+                exploring your favorite books.
+            </p>
+
+
+            <!-- FEATURE 1 -->
+
+            <div class="login-feature">
+
+                <div class="login-feature-icon blue">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <div>
+                    <h3>
+                        Explore our book collection
+                    </h3>
+
+                    <p>
+                        Discover books from different genres
+                        and categories.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+
+            <div class="login-feature">
+
+                <div class="login-feature-icon green">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <h3>
+                        Manage your shopping cart
+                    </h3>
+
+                    <p>
+                        Add your favorite books and checkout
+                        easily.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+
+            <div class="login-feature">
+
+                <div class="login-feature-icon orange">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+
+                <div>
+                    <h3>
+                        Track your orders
+                    </h3>
+
+                    <p>
+                        Keep track of your purchases anytime.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- BOOK DECORATION -->
+
+            <div class="login-books">
+
+                <div class="book book-blue">
+                    BookNest
+                </div>
+
+                <div class="book book-orange">
+                    Read
+                </div>
+
+                <div class="book book-white">
+                    Explore
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             RIGHT SIDE LOGIN CARD
+        =========================================== -->
+
+        <div class="login-card">
+
+            <!-- ICON -->
+
+            <div class="login-card-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+
+            <h2>
+                Sign In
+            </h2>
+
+            <p class="login-card-subtitle">
+                Enter your details to continue
+            </p>
+
+
+            <!-- ======================================
+                 LOGIN FORM
+            ======================================= -->
+
+            <form asp-controller="Account"
+                  asp-action="Login"
+                  method="post"
+                  asp-route-returnUrl="@ViewData["ReturnUrl"]">
+
+                <!-- LOGIN ERROR -->
+
+                @if (ViewBag.LoginError != null)
+                {
+                    <div class="login-error">
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        <span>
+                            @ViewBag.LoginError
+                        </span>
+
+                    </div>
+                }
+
+
+                <!-- EMAIL -->
+
+                <div class="login-form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="login-input-wrapper">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required />
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="login-form-group">
+
+                    <div class="password-label-row">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                    </div>
+
+                    <div class="login-input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required />
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword()"
+                                aria-label="Show password">
+
+                            <i id="passwordIcon"
+                               class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER ME -->
+
+                <div class="remember-row">
+
+                    <label class="remember-label">
+
+                        <input type="checkbox"
+                               name="rememberMe"
+                               value="true" />
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit"
+                        class="login-submit-btn">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+
+                    Login
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const icon =
+            document.getElementById("passwordIcon");
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            icon.classList.remove("fa-eye");
+
+            icon.classList.add("fa-eye-slash");
+
+        }
+        else {
+
+            password.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+
+            icon.classList.add("fa-eye");
+        }
+    }
+
+</script>

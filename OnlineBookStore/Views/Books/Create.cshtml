@@ -1,0 +1,267 @@
+﻿@inject OnlineBookStore.Data.ApplicationDbContext Db
+@model OnlineBookStore.Models.Book
+
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<section class="book-form-page">
+
+    <div class="book-form-container">
+
+        <div class="form-header">
+            <span>BOOKNEST ADMIN</span>
+            <h1>Add New Book</h1>
+            <p>Add a new book to your BookNest collection.</p>
+        </div>
+
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data"
+              class="book-form">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation"></div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label asp-for="Title">Book Title</label>
+                    <input asp-for="Title"
+                           placeholder="Enter book title" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="Author">Author</label>
+                    <input asp-for="Author"
+                           placeholder="Enter author name" />
+                    <span asp-validation-for="Author"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="Category">Category</label>
+
+                    <select asp-for="Category">
+
+                        <option value="">Select Category</option>
+                        @foreach (var c in Db.Categories.OrderBy(c => c.Name).ToList())
+                    {
+                        <option value="@c.Name">@c.Name</option>
+                    }
+
+                    </select>
+
+                    <span asp-validation-for="Category"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="Price">Price</label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           placeholder="499" />
+
+                    <span asp-validation-for="Price"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label asp-for="Stock">Stock</label>
+
+                    <input asp-for="Stock"
+                           type="number"
+                           placeholder="10" />
+
+                    <span asp-validation-for="Stock"></span>
+                </div>
+
+
+                <div class="form-group full">
+                    <label asp-for="ImageFile">
+                        Book Cover Image
+                    </label>
+
+                    <input asp-for="ImageFile"
+                           type="file"
+                           accept="image/*" />
+
+                    <small>
+                        JPG, PNG or WEBP image recommended.
+                    </small>
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label asp-for="Description">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="6"
+                              placeholder="Write book description..."></textarea>
+
+                    <span asp-validation-for="Description"></span>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <a asp-action="Index"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="save-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Book
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<style>
+
+.book-form-page {
+    padding: 70px 20px;
+    background: #f7faff;
+    min-height: 700px;
+}
+
+.book-form-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-header span {
+    color: #1677e8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.form-header h1 {
+    color: #14213d;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.form-header p {
+    color: #718096;
+}
+
+.book-form {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(20,33,61,.07);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #14213d;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid #d9e3ef;
+    border-radius: 10px;
+    padding: 13px;
+    outline: none;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1677e8;
+}
+
+.form-group span {
+    color: #d93030;
+    font-size: 12px;
+}
+
+.form-group small {
+    color: #718096;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.cancel-btn {
+    padding: 13px 22px;
+    border: 1px solid #d9e3ef;
+    color: #14213d;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.save-btn {
+    border: none;
+    background: #1677e8;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+@@media (max-width: 650px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+}
+
+</style>

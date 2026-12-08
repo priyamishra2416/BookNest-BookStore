@@ -1,0 +1,308 @@
+﻿@model List<OnlineBookStore.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Checkout";
+
+    decimal total = Model?.Sum(x => x.Price * x.Quantity) ?? 0;
+}
+
+<section class="checkout-page">
+
+    <div class="checkout-container">
+
+        <!-- ================= PAGE HEADER ================= -->
+
+        <div class="checkout-header">
+
+            <span class="checkout-label">
+                <i class="fa-solid fa-bag-shopping"></i>
+                BOOKNEST CHECKOUT
+            </span>
+
+            <h1>
+                Complete Your
+                <span>Order</span>
+            </h1>
+
+            <p>
+                Enter your details and place your order.
+            </p>
+
+        </div>
+
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <!-- ================= EMPTY CART ================= -->
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <h2>Your cart is empty</h2>
+
+                <p>
+                    Please add a book before proceeding to checkout.
+                </p>
+
+                <a asp-controller="Books"
+                   asp-action="Index"
+                   class="primary-btn">
+
+                    <i class="fa-solid fa-book-open"></i>
+                    Browse Books
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="checkout-layout">
+
+                <!-- ================= CUSTOMER DETAILS ================= -->
+
+                <div class="checkout-card">
+
+                    <div class="checkout-card-header">
+
+                        <div class="checkout-card-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div>
+                            <h2>Customer Details</h2>
+                            <p>Enter your delivery information.</p>
+                        </div>
+
+                    </div>
+
+
+                    <form asp-controller="Cart"
+                          asp-action="PlaceOrder"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <!-- FULL NAME -->
+
+                        <div class="checkout-field">
+
+                            <label for="FullName">Full Name</label>
+
+                            <input type="text"
+                                   id="FullName"
+                                   name="FullName"
+                                   placeholder="Enter your full name"
+                                   required />
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="checkout-field">
+
+                            <label for="Email">Email Address</label>
+
+                            <input type="email"
+                                   id="Email"
+                                   name="Email"
+                                   placeholder="example@email.com"
+                                   required />
+
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <div class="checkout-field">
+
+                            <label for="Phone">Phone Number</label>
+
+                            <input type="tel"
+                                   id="Phone"
+                                   name="Phone"
+                                   placeholder="Enter phone number"
+                                   maxlength="20"
+                                   required />
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="checkout-field">
+
+                            <label for="Address">Address</label>
+
+                            <textarea id="Address"
+                                      name="Address"
+                                      rows="3"
+                                      placeholder="Enter complete address"
+                                      required></textarea>
+
+                        </div>
+
+
+                        <!-- CITY / STATE -->
+
+                        <div class="checkout-row">
+
+                            <div class="checkout-field">
+
+                                <label for="City">City</label>
+
+                                <input type="text"
+                                       id="City"
+                                       name="City"
+                                       placeholder="Ahmedabad"
+                                       required />
+
+                            </div>
+
+                            <div class="checkout-field">
+
+                                <label for="State">State</label>
+
+                                <input type="text"
+                                       id="State"
+                                       name="State"
+                                       placeholder="Gujarat"
+                                       required />
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PINCODE -->
+
+                        <div class="checkout-field">
+
+                            <label for="Pincode">Pincode</label>
+
+                            <input type="text"
+                                   id="Pincode"
+                                   name="Pincode"
+                                   placeholder="380001"
+                                   maxlength="10"
+                                   required />
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="checkout-actions">
+
+                            <a asp-controller="Cart"
+                               asp-action="Index"
+                               class="checkout-back-btn">
+
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Back to Cart
+
+                            </a>
+
+                            <button type="submit"
+                                    class="place-order-btn">
+
+                                <i class="fa-solid fa-circle-check"></i>
+                                Place Order
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ================= ORDER SUMMARY ================= -->
+
+                <aside class="checkout-card checkout-summary">
+
+                    <div class="checkout-card-header">
+
+                        <div class="checkout-card-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+
+                        <div>
+                            <h2>Order Summary</h2>
+                            <p>@Model.Count @(Model.Count == 1 ? "item" : "items") in your order</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="checkout-items">
+
+                        @foreach (var item in Model)
+                        {
+                            <div class="checkout-item">
+
+                                <div class="checkout-item-info">
+
+                                    <h3>@item.Title</h3>
+
+                                    <p>@item.Author</p>
+
+                                    <span class="checkout-qty">
+                                        Qty: @item.Quantity
+                                    </span>
+
+                                </div>
+
+                                <div class="checkout-item-price">
+
+                                    <strong>
+                                        ₹@item.Total.ToString("0.00")
+                                    </strong>
+
+                                    <small>
+                                        ₹@item.Price.ToString("0.00") each
+                                    </small>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+
+                    <div class="checkout-total">
+
+                        <span>Total Amount</span>
+
+                        <strong>
+                            ₹@total.ToString("0.00")
+                        </strong>
+
+                    </div>
+
+
+                    <div class="checkout-note">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <p>
+                            Your order details will be securely saved
+                            after you click <strong>Place Order</strong>.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+        }
+
+    </div>
+
+</section>

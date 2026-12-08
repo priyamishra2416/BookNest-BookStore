@@ -1,0 +1,200 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- ================= HERO ================= -->
+<section class="home-hero">
+    <div class="container hero-inner">
+
+        <div class="hero-content">
+            <span class="badge-pill">
+                <i class="bi bi-stars"></i> Welcome to BookNest
+            </span>
+
+            <h1>
+                Find Your Next<br />
+                <span class="text-blue">Favorite Book</span>
+            </h1>
+
+            <p class="hero-text">
+                Discover amazing books, explore new ideas, and find stories that stay with you forever.
+            </p>
+
+            <div class="hero-actions">
+                <a asp-controller="Books" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-book"></i> Explore Books
+                </a>
+                <a href="#categories" class="btn btn-outline">
+                    <i class="bi bi-grid"></i> Browse Categories
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <strong>500+</strong>
+                    <span>Books</span>
+                </div>
+                <div class="stat">
+                    <strong>50+</strong>
+                    <span>Categories</span>
+                </div>
+                <div class="stat">
+                    <strong>1000+</strong>
+                    <span>Readers</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-chip chip-read"><i class="bi bi-book"></i> Read</div>
+            <div class="hero-chip chip-learn"><i class="bi bi-lightbulb"></i> Learn</div>
+            <div class="hero-chip chip-explore"><i class="bi bi-compass"></i> Explore</div>
+
+            <div class="book-mockup">
+                <div class="book-cover">
+                    <i class="bi bi-book book-cover-icon"></i>
+                    <span class="book-cover-brand">BOOKNEST</span>
+                    <h3>Stories that<br />inspire.</h3>
+                    <small>Knowledge that lasts.</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">BOOKNEST SPECIAL</span>
+            <h2>Everything You Need<br />to <span class="text-blue">Discover Great Books</span></h2>
+            <p>A simple and enjoyable way to find, explore and order your favorite books.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-card">
+                <div class="icon-box"><i class="bi bi-collection"></i></div>
+                <h3>Huge Collection</h3>
+                <p>Find books from different categories and discover your next favorite.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="icon-box"><i class="bi bi-lightning-charge"></i></div>
+                <h3>Easy Shopping</h3>
+                <p>Browse books, add them to your cart and place your order easily.</p>
+            </article>
+
+            <article class="feature-card">
+                <div class="icon-box"><i class="bi bi-shield-lock"></i></div>
+                <h3>Secure Orders</h3>
+                <p>Your order information is handled safely and securely.</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section class="explore-section">
+    <div class="container explore-inner">
+
+        <div class="explore-content">
+            <span class="badge-pill">
+                <i class="bi bi-stars"></i> EXPLORE
+            </span>
+            <h2>Stories that inspire.<br />Knowledge that lasts.</h2>
+            <p>Explore our growing collection of books for every kind of reader.</p>
+            <a asp-controller="Books" asp-action="Index" class="btn btn-primary">
+                Explore Collection <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="explore-cards">
+
+            <article class="explore-card">
+                <div class="icon-box"><i class="bi bi-journal-bookmark"></i></div>
+                <div>
+                    <h3>Read</h3>
+                    <p>Discover stories, novels and books that keep you inspired.</p>
+                </div>
+            </article>
+
+            <article class="explore-card">
+                <div class="icon-box"><i class="bi bi-book-half"></i></div>
+                <div>
+                    <h3>Learn</h3>
+                    <p>Explore educational books and expand your knowledge.</p>
+                </div>
+            </article>
+
+            <article class="explore-card">
+                <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
+                <div>
+                    <h3>Grow</h3>
+                    <p>Find books that help you learn, improve and grow.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="categories-section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">BROWSE CATEGORIES</span>
+            <h2>Find Your Next <span class="text-blue">Great Read</span></h2>
+            <p>Find books according to your interests.</p>
+        </div>
+
+        <div class="categories-grid">
+
+            <a asp-controller="Categories" asp-action="Index" asp-route-name="Fiction" class="category-card">
+                <div class="icon-box"><i class="bi bi-book-half"></i></div>
+                <h3>Fiction</h3>
+                <p>Stories, novels and imaginative worlds.</p>
+                <span class="category-link">Explore <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a asp-controller="Categories" asp-action="Index" asp-route-name="Education" class="category-card">
+                <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
+                <h3>Education</h3>
+                <p>Learning, study guides and academics.</p>
+                <span class="category-link">Explore <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a asp-controller="Categories" asp-action="Index" asp-route-name="Technology" class="category-card">
+                <div class="icon-box"><i class="bi bi-code-slash"></i></div>
+                <h3>Technology</h3>
+                <p>Programming, IT and modern tech.</p>
+                <span class="category-link">Explore <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a asp-controller="Categories" asp-action="Index" asp-route-name="Business" class="category-card">
+                <div class="icon-box"><i class="bi bi-graph-up-arrow"></i></div>
+                <h3>Business</h3>
+                <p>Finance, startups and leadership.</p>
+                <span class="category-link">Explore <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <span class="eyebrow">READY TO START READING?</span>
+            <h2>Your next favorite book is waiting for you.</h2>
+            <a asp-controller="Books" asp-action="Index" class="btn btn-primary">
+                Browse Books <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>

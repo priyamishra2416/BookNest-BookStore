@@ -1,0 +1,450 @@
+﻿@inject OnlineBookStore.Data.ApplicationDbContext Db
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - BookNest</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+
+    <!-- =====================================================
+         BOOTSTRAP ICONS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+
+    <!-- =====================================================
+         BOOKNEST CSS
+    ====================================================== -->
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP BAR
+    ====================================================== -->
+
+    <div class="top-bar">
+
+        <div class="container top-bar-inner">
+
+            <span>
+                Welcome to BookNest
+            </span>
+
+            <span class="top-bar-divider"
+                  aria-hidden="true">
+            </span>
+
+            <span>
+                Discover your next favorite book
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-inner">
+
+
+            <!-- BOOKNEST LOGO -->
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="brand-logo"
+               aria-label="BookNest Home">
+
+                <img src="~/images/books/booknest-logo.png"
+                     alt="BookNest Logo"
+                     class="brand-logo-img" />
+
+            </a>
+
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button type="button"
+                    class="nav-toggle"
+                    id="navToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav class="main-nav"
+                 id="mainNav">
+
+
+                <ul class="nav-list">
+
+
+                    <!-- HOME -->
+
+                    <li>
+
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="nav-link">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- BOOKS -->
+
+                    <li>
+
+                        <a asp-controller="Books"
+                           asp-action="Index"
+                           class="nav-link">
+
+                            Books
+
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- CATEGORIES -->
+
+                    <li class="nav-dropdown">
+
+                        <a asp-controller="Categories"
+                           asp-action="Index"
+                           class="nav-link nav-dropdown-toggle">
+
+                            Categories
+
+                            <i class="bi bi-chevron-down"></i>
+
+                        </a>
+
+
+                        <div class="dropdown-menu-box">
+
+                            <div class="dropdown-menu-inner">
+
+
+                                <!-- ALL CATEGORIES -->
+
+                                <a asp-controller="Categories"
+                                   asp-action="Index">
+
+                                    <i class="bi bi-grid"></i>
+
+                                    All Categories
+
+                                </a>
+
+
+
+                                @foreach (var c in Db.Categories.OrderBy(c => c.Name).ToList())
+                                {
+                                    <a asp-controller="Categories"
+                                       asp-action="Index"
+                                       asp-route-name="@c.Name">
+                                        <i class="bi bi-book"></i>
+                                        @c.Name
+                                    </a>
+                                }
+
+
+                            </div>
+
+                        </div>
+
+                    </li>
+
+
+
+                    <!-- ABOUT -->
+
+                    <li>
+
+                        <a asp-controller="Home"
+                           asp-action="About"
+                           class="nav-link">
+
+                            About Us
+
+                        </a>
+
+                    </li>
+
+
+
+                    <!-- CONTACT -->
+
+                    <li>
+
+                        <a asp-controller="Home"
+                           asp-action="Contact"
+                           class="nav-link">
+
+                            Contact
+
+                        </a>
+
+                    </li>
+
+
+                </ul>
+
+
+
+                <!-- =================================================
+                     NAV ACTIONS
+                ================================================== -->
+
+                <div class="nav-actions">
+
+
+                    <!-- SEARCH -->
+
+                    <a asp-controller="Books"
+                       asp-action="Index"
+                       class="icon-btn"
+                       aria-label="Search Books"
+                       title="Search Books">
+
+                        <i class="bi bi-search"></i>
+
+                    </a>
+
+
+
+                    <!-- CART -->
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="icon-btn"
+                       aria-label="Shopping Cart"
+                       title="Shopping Cart">
+
+                        <i class="bi bi-cart3"></i>
+
+                    </a>
+
+
+
+                    <!-- LOGIN -->
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Admin"
+                           asp-action="Index"
+                           class="btn-login">
+                            <i class="bi bi-speedometer2"></i>
+                            Admin
+                        </a>
+
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post">
+                            <button type="submit" class="btn-logout">Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn-login">
+                            <i class="bi bi-person"></i>
+                            Login
+                        </a>
+                    }
+
+
+                </div>
+
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+
+            <!-- FOOTER BRAND -->
+
+            <div class="footer-brand">
+
+                <h3>
+                    Book<span>Nest</span>
+                </h3>
+
+                <p>
+                    Read. Learn. Grow.
+                </p>
+
+            </div>
+
+
+
+            <!-- FOOTER LINKS -->
+
+            <nav class="footer-links"
+                 aria-label="Footer Navigation">
+
+
+                <a asp-controller="Home"
+                   asp-action="Index">
+
+                    Home
+
+                </a>
+
+
+                <a asp-controller="Books"
+                   asp-action="Index">
+
+                    Books
+
+                </a>
+
+
+                <a asp-controller="Categories"
+                   asp-action="Index">
+
+                    Categories
+
+                </a>
+
+
+                <a asp-controller="Home"
+                   asp-action="About">
+
+                    About
+
+                </a>
+
+
+                <a asp-controller="Home"
+                   asp-action="Contact">
+
+                    Contact
+
+                </a>
+
+
+            </nav>
+
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="footer-copy">
+
+                <p>
+                    &copy; @DateTime.Now.Year BookNest.
+                </p>
+
+                <p>
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+
+</body>
+
+</html>
